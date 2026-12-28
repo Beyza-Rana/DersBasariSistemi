@@ -1,4 +1,5 @@
-﻿using DersBasari.Entities;
+﻿using DersBasari.BLL;
+using DersBasari.Entities;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -18,6 +19,26 @@ KabulEdilmeli("%40 vize ekleme", () => ders.BilesenEkle(new DegerlendirmeBilesen
 Reddedilmeli("Toplam %40 iken kesinleştirme", () => ders.Kesinlestir());
 Reddedilmeli("%70 final ekleme (toplam %110)", () => ders.BilesenEkle(new DegerlendirmeBileseni("Final", 70, 2)));
 KabulEdilmeli("%60 final ekleme (toplam %100)", () => ders.BilesenEkle(new DegerlendirmeBileseni("Final", 60, 2)));
+
+Console.WriteLine("--- Ağırlıklı ortalama ---");
+var hesaplayici = new OrtalamaHesaplayici();
+var vizeNotu = new NotKaydi(1, 1, 60);
+var finalNotu = new NotKaydi(1, 2, 80);
+var sifirVize = new NotKaydi(1, 1, 0);
+
+EsitOlmali("Vize 60, final 80 ortalaması", 72, hesaplayici.Hesapla(ders, [vizeNotu, finalNotu]));
+EsitOlmali("Vize 0, final 80 ortalaması", 48, hesaplayici.Hesapla(ders, [sifirVize, finalNotu]));
+EsitOlmali("Final girilmemişken ortalama", null, hesaplayici.Hesapla(ders, [vizeNotu]));
+
+var eksikler = hesaplayici.EksikBilesenler(ders, [vizeNotu]);
+Console.WriteLine($"Eksik notlar: {string.Join(", ", eksikler.Select(b => b.Ad))}");
+
+void EsitOlmali(string ad, decimal? beklenen, decimal? sonuc)
+{
+    string durum = beklenen == sonuc ? "GEÇTİ" : "KALDI";
+    string yazi = sonuc.HasValue ? sonuc.Value.ToString("0.##") : "hesaplanamaz";
+    Console.WriteLine($"{durum}  {ad}: {yazi}");
+}
 
 void KabulEdilmeli(string ad, Action islem)
 {

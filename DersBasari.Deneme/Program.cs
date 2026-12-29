@@ -1,4 +1,5 @@
 ﻿using DersBasari.BLL;
+using DersBasari.DAL;
 using DersBasari.Entities;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
@@ -32,7 +33,27 @@ EsitOlmali("Final girilmemişken ortalama", null, hesaplayici.Hesapla(ders, [viz
 
 var eksikler = hesaplayici.EksikBilesenler(ders, [vizeNotu]);
 Console.WriteLine($"Eksik notlar: {string.Join(", ", eksikler.Select(b => b.Ad))}");
+Console.WriteLine("--- Veri tabanı ---");
+var dersDeposu = new DersDeposu();
+var ogrenciDeposu = new OgrenciDeposu();
 
+foreach (var kayitliDers in dersDeposu.Listele())
+{
+    Console.WriteLine($"{kayitliDers.Kod}  {kayitliDers.Ad}  ağırlık toplamı: %{kayitliDers.AgirlikToplami:0.##}");
+}
+
+foreach (var ogrenci in ogrenciDeposu.Listele("ze"))
+{
+    Console.WriteLine($"'ze' araması: {ogrenci.OgrenciNo}  {ogrenci.AdSoyad}");
+}
+
+Reddedilmeli("Var olan ders kodunu tekrar ekleme", () => dersDeposu.Ekle(new Ders("DRS101", "Tekrar")));
+Reddedilmeli("Bileşeni olan dersi silme", () => dersDeposu.Sil(1));
+
+int yeniId = dersDeposu.Ekle(new Ders("GECICI", "Geçici Ders"));
+EsitOlmali("Eklenen geçici ders bulundu", 1, dersDeposu.Listele().Count(d => d.Id == yeniId));
+dersDeposu.Sil(yeniId);
+EsitOlmali("Silinen geçici ders kalmadı", 0, dersDeposu.Listele().Count(d => d.Id == yeniId));
 void EsitOlmali(string ad, decimal? beklenen, decimal? sonuc)
 {
     string durum = beklenen == sonuc ? "GEÇTİ" : "KALDI";

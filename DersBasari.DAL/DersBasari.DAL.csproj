@@ -4,10 +4,16 @@
     <ProjectReference Include="..\DersBasari.Entities\DersBasari.Entities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="MySqlConnector" Version="3.1.0" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
+	<ItemGroup>
+		<None Update="baglanti.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

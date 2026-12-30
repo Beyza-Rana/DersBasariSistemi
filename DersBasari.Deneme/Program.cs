@@ -74,6 +74,22 @@ notServisi.Kaydet(1, 1, 1, 60);
 EsitOlmali("Düzeltmeden sonra not sayısı değişmedi", oncekiSayi, notServisi.DersinNotlari(1).Count);
 
 
+Console.WriteLine("--- Sonuç ---");
+var sonucServisi = new SonucServisi();
+
+foreach (var sonuc in sonucServisi.BasariListesi(1))
+{
+    string ortalama = sonuc.Ortalama.HasValue ? sonuc.Ortalama.Value.ToString("0.##") : $"Eksik: {sonuc.EksikNotlar}";
+    Console.WriteLine($"{sonuc.Ogrenci.AdSoyad}  {ortalama}");
+}
+
+Reddedilmeli("Eksik not varken kesinleştirme", () => sonucServisi.Kesinlestir(1));
+Reddedilmeli("Ağırlık %90 iken kesinleştirme", () => sonucServisi.Kesinlestir(2));
+
+ders.Kesinlestir();
+Reddedilmeli("Kesinleşen derse bileşen ekleme", () => ders.BilesenEkle(new DegerlendirmeBileseni("Ödev", 10)));
+
+
 void EsitOlmali(string ad, decimal? beklenen, decimal? sonuc)
 {
     string durum = beklenen == sonuc ? "GEÇTİ" : "KALDI";

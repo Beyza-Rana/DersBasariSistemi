@@ -54,6 +54,26 @@ int yeniId = dersDeposu.Ekle(new Ders("GECICI", "Geçici Ders"));
 EsitOlmali("Eklenen geçici ders bulundu", 1, dersDeposu.Listele().Count(d => d.Id == yeniId));
 dersDeposu.Sil(yeniId);
 EsitOlmali("Silinen geçici ders kalmadı", 0, dersDeposu.Listele().Count(d => d.Id == yeniId));
+
+Console.WriteLine("--- Servisler ---");
+var dersServisi = new DersServisi();
+var notServisi = new NotServisi();
+var ogrenciServisi = new OgrenciServisi();
+var ayse = ogrenciServisi.Listele("1001").First();
+
+Reddedilmeli("Servisten 110 puan girme", () => notServisi.Kaydet(1, 1, 1, 110));
+Reddedilmeli("Derse kayıtlı olmayan öğrenciye not girme", () => notServisi.Kaydet(2, 2, 3, 50));
+Reddedilmeli("Pasif öğrenciyi derse kaydetme", () => ogrenciServisi.DerseKaydet(2, new Ogrenci("1002", "Mehmet", "Deneme", 2, aktif: false)));
+Reddedilmeli("Aynı öğrenciyi derse tekrar kaydetme", () => ogrenciServisi.DerseKaydet(1, ayse));
+Reddedilmeli("Ağırlığı %40'tan %50'ye çıkarma (toplam %110)", () => dersServisi.BilesenGuncelle(1, 1, "Vize", 50));
+
+int oncekiSayi = notServisi.DersinNotlari(1).Count;
+notServisi.Kaydet(1, 1, 1, 65);
+EsitOlmali("Düzeltilen not", 65, notServisi.DersinNotlari(1).First(n => n.OgrenciId == 1 && n.BilesenId == 1).Puan);
+notServisi.Kaydet(1, 1, 1, 60);
+EsitOlmali("Düzeltmeden sonra not sayısı değişmedi", oncekiSayi, notServisi.DersinNotlari(1).Count);
+
+
 void EsitOlmali(string ad, decimal? beklenen, decimal? sonuc)
 {
     string durum = beklenen == sonuc ? "GEÇTİ" : "KALDI";

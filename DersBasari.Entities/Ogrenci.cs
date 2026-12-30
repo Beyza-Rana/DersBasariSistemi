@@ -35,4 +35,9 @@ public class Ogrenci
     {
         Aktif = false;
     }
+
+    public void AktifYap()
+    {
+        Aktif = true;
+    }
 }

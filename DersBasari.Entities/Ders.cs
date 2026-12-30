@@ -15,14 +15,8 @@ public class Ders
     public Ders(string kod, string ad, int id = 0, bool kesinlesti = false,
         IEnumerable<DegerlendirmeBileseni>? bilesenler = null)
     {
-        if (string.IsNullOrWhiteSpace(kod) || string.IsNullOrWhiteSpace(ad))
-        {
-            throw new IsKuraliHatasi("Ders kodu ve adı boş olamaz.");
-        }
-
         Id = id;
-        Kod = kod.Trim();
-        Ad = ad.Trim();
+        Guncelle(kod, ad);
         Kesinlesti = kesinlesti;
 
         if (bilesenler != null)
@@ -31,12 +25,48 @@ public class Ders
         }
     }
 
-    public void BilesenEkle(DegerlendirmeBileseni bilesen)
+    public void Guncelle(string kod, string ad)
+    {
+        if (string.IsNullOrWhiteSpace(kod) || string.IsNullOrWhiteSpace(ad))
+        {
+            throw new IsKuraliHatasi("Ders kodu ve adı boş olamaz.");
+        }
+
+        Kod = kod.Trim();
+        Ad = ad.Trim();
+    }
+
+    // Kesinleşen dersin notları ve ağırlıkları değiştirilemez.
+    public void AcikOlmali()
     {
         if (Kesinlesti)
         {
-            throw new IsKuraliHatasi("Kesinleşmiş dersin bileşenleri değiştirilemez.");
+            throw new IsKuraliHatasi("Ders kesinleştiği için değişiklik yapılamaz.");
         }
+    }
+
+    public DegerlendirmeBileseni BilesenBul(int bilesenId)
+    {
+        return _bilesenler.FirstOrDefault(b => b.Id == bilesenId)
+            ?? throw new IsKuraliHatasi("Bu bileşen seçilen derse ait değil.");
+    }
+
+    public void BilesenGuncelle(int bilesenId, string ad, decimal agirlik)
+    {
+        AcikOlmali();
+        var bilesen = BilesenBul(bilesenId);
+
+        if (AgirlikToplami - bilesen.Agirlik + agirlik > 100)
+        {
+            throw new IsKuraliHatasi("Ağırlıkların toplamı %100'ü aşamaz.");
+        }
+
+        bilesen.Guncelle(ad, agirlik);
+    }
+
+    public void BilesenEkle(DegerlendirmeBileseni bilesen)
+    {
+        AcikOlmali();
 
         if (AgirlikToplami + bilesen.Agirlik > 100)
         {
@@ -55,7 +85,7 @@ public class Ders
 
         if (AgirlikToplami != 100)
         {
-            throw new IsKuraliHatasi($"Ağırlık toplamı %{AgirlikToplami}. Kesinleştirmek için %100 olmalıdır.");
+            throw new IsKuraliHatasi($"Ağırlık toplamı %{AgirlikToplami:0.##}. Kesinleştirmek için %100 olmalıdır.");
         }
 
         Kesinlesti = true;

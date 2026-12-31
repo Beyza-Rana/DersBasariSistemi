@@ -13,8 +13,8 @@ public partial class DersForm : Form
         Tema.Uygula(this);
     }
 
-    private Ders? SeciliDers => dgvDersler.CurrentRow?.DataBoundItem as Ders;
-    private DegerlendirmeBileseni? SeciliBilesen => dgvBilesenler.CurrentRow?.DataBoundItem as DegerlendirmeBileseni;
+    private Ders? SeciliDers => dgvDersler.SelectedRows.Count > 0 ? dgvDersler.SelectedRows[0].DataBoundItem as Ders : null;
+    private DegerlendirmeBileseni? SeciliBilesen => dgvBilesenler.SelectedRows.Count > 0 ? dgvBilesenler.SelectedRows[0].DataBoundItem as DegerlendirmeBileseni : null;
 
     private void DersForm_Load(object? sender, EventArgs e)
     {

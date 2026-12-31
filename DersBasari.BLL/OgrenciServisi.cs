@@ -26,8 +26,8 @@ public class OgrenciServisi
 
     public void Guncelle(Ogrenci ogrenci, string ogrenciNo, string ad, string soyad)
     {
-        ogrenci.Guncelle(ogrenciNo, ad, soyad);
-        _ogrenciDeposu.Guncelle(ogrenci);
+        var guncel = new Ogrenci(ogrenciNo, ad, soyad, ogrenci.Id, ogrenci.Aktif);
+        _ogrenciDeposu.Guncelle(guncel);
     }
 
     // Aktif öğrenciyi pasife alır, pasif öğrenciyi yeniden aktif yapar.

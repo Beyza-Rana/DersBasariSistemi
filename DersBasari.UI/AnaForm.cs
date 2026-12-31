@@ -48,6 +48,7 @@ public partial class AnaForm : Form
 
     private void btnOgrenciler_Click(object? sender, EventArgs e)
     {
+        SayfaAc(btnOgrenciler, () => new OgrenciForm());
     }
 
     private void btnNotlar_Click(object? sender, EventArgs e)

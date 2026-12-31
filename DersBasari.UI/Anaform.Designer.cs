@@ -69,7 +69,7 @@ partial class AnaForm
         btnOgrenciler.Size = new Size(204, 50);
         btnOgrenciler.TabIndex = 3;
         btnOgrenciler.Simge = "\uE716";
-        btnOgrenciler.Enabled = false;
+       
         btnOgrenciler.Text = "Öğrenciler";
         btnOgrenciler.Click += btnOgrenciler_Click;
         // 

@@ -23,6 +23,7 @@ public class BaglantiAyari
 
         var ayar = JsonSerializer.Deserialize<BaglantiAyari>(File.ReadAllText(yol))!;
 
+        // ConnectionReset = false: açık bağlantı yeniden kullanılırken sunucuya fazladan gidilmez.
         return new MySqlConnectionStringBuilder
         {
             Server = ayar.Sunucu,
@@ -30,7 +31,8 @@ public class BaglantiAyari
             Database = ayar.VeriTabani,
             UserID = ayar.Kullanici,
             Password = ayar.Sifre,
-            CharacterSet = "utf8mb4"
+            CharacterSet = "utf8mb4",
+            ConnectionReset = false
         }.ConnectionString;
     }
 }

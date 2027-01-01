@@ -91,7 +91,7 @@ partial class AnaForm
         btnSonuclar.Size = new Size(204, 50);
         btnSonuclar.TabIndex = 5;
         btnSonuclar.Simge = "\uE9D2";
-        btnSonuclar.Enabled = false;
+        
         btnSonuclar.Text = "Başarı Listesi";
         btnSonuclar.Click += btnSonuclar_Click;
         // 

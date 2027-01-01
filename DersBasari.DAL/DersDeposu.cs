@@ -41,7 +41,22 @@ public class DersDeposu : DepoTemeli, IDersDeposu
 
     public Ders? Getir(int id)
     {
-        return Listele().FirstOrDefault(d => d.Id == id);
+        using var baglanti = BaglantiAc();
+        using var komut = new MySqlCommand("SELECT kod, ad, kesinlesti FROM Dersler WHERE id = @id", baglanti);
+        komut.Parameters.AddWithValue("@id", id);
+        using var okuyucu = komut.ExecuteReader();
+
+        if (!okuyucu.Read())
+        {
+            return null;
+        }
+
+        return new Ders(
+            okuyucu.GetString("kod"),
+            okuyucu.GetString("ad"),
+            id,
+            okuyucu.GetBoolean("kesinlesti"),
+            _bilesenDeposu.DerseGoreListele(id));
     }
 
     public int Ekle(Ders ders)

@@ -58,5 +58,6 @@ public partial class AnaForm : Form
 
     private void btnSonuclar_Click(object? sender, EventArgs e)
     {
+        SayfaAc(btnSonuclar, () => new SonucForm());
     }
 }

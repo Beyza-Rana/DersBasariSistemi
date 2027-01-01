@@ -53,6 +53,7 @@ public partial class AnaForm : Form
 
     private void btnNotlar_Click(object? sender, EventArgs e)
     {
+        SayfaAc(btnNotlar, () => new NotForm());
     }
 
     private void btnSonuclar_Click(object? sender, EventArgs e)

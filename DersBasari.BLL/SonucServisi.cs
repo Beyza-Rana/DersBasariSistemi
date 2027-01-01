@@ -9,6 +9,8 @@ public class OgrenciSonucu
     public Ogrenci Ogrenci { get; }
     public decimal? Ortalama { get; }
     public string EksikNotlar { get; }
+    public string OgrenciNo => Ogrenci.OgrenciNo;
+    public string AdSoyad => Ogrenci.AdSoyad;
 
     public OgrenciSonucu(Ogrenci ogrenci, decimal? ortalama, string eksikNotlar)
     {

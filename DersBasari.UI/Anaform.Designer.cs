@@ -80,7 +80,7 @@ partial class AnaForm
         btnNotlar.Size = new Size(204, 50);
         btnNotlar.TabIndex = 4;
         btnNotlar.Simge = "\uE70F";
-        btnNotlar.Enabled = false;
+        
         btnNotlar.Text = "Not Girişi";
         btnNotlar.Click += btnNotlar_Click;
         // 
